@@ -1,1 +1,7 @@
 /algorithm/data
+# Secrets and cached auth tokens
+.env
+.env.*
+!.env.example
+.cache
+.cache-*

@@ -3,7 +3,7 @@ import base64
 import os
 import json
 # Example: Fetching data from a public API
-client_id = "client_id" #change this
+client_id = os.environ.get("SPOTIPY_CLIENT_ID")
 redirect_uri = "http://127.0.0.1:8888/callback"
 scope = "user-read-playback-state app-remote-control"
 url = "https://accounts.spotify.com/api/token"
