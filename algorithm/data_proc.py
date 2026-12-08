@@ -13,11 +13,14 @@ from hmmlearn import hmm
 import spotipy
 from spotipy.oauth2 import SpotifyClientCredentials
 import json
+import os
 import time
+
+# Credentials come from the environment (see .env.example); never hardcode them.
 sp = spotipy.Spotify(
     auth_manager=SpotifyClientCredentials(
-        client_id="clientid",
-        client_secret="secret"
+        client_id=os.environ.get("SPOTIPY_CLIENT_ID"),
+        client_secret=os.environ.get("SPOTIPY_CLIENT_SECRET"),
     ),
 )
 def analyze_states_with_spotify(df, df_spotify, states, p):

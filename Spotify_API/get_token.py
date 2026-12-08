@@ -3,8 +3,9 @@ import base64
 import os
 import json
 # Example: Fetching data from a public API
-client_id = "Client_id"
-client_secret = "Client_secret"
+# Credentials come from the environment (see .env.example); never hardcode them.
+client_id = os.environ["SPOTIPY_CLIENT_ID"]
+client_secret = os.environ["SPOTIPY_CLIENT_SECRET"]
 
 def get_token():
     auth_string = f"{client_id}:{client_secret}"
@@ -28,7 +29,6 @@ def get_auth_header(token):
 
 
 token = get_token()
-print(token)
 print(get_auth_header())
 
 
